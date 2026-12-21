@@ -32,6 +32,9 @@ export async function GET() {
         createdAt: "desc",
       },
       {
+        role: "desc",
+      },
+      {
         id: "desc",
       },
     ],

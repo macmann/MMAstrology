@@ -682,9 +682,8 @@ export async function GET(request: Request) {
         userId: session.userId,
         providerName,
       },
-      orderBy: {
-        createdAt: "asc",
-      },
+      // Both messages in a saved exchange share a timestamp. The enum puts user before assistant.
+      orderBy: [{ createdAt: "asc" }, { role: "asc" }, { id: "asc" }],
       select: {
         id: true,
         role: true,
@@ -815,9 +814,7 @@ export async function POST(request: Request) {
           userId: session.userId,
           providerName,
         },
-        orderBy: {
-          createdAt: "desc",
-        },
+        orderBy: [{ createdAt: "desc" }, { role: "desc" }, { id: "desc" }],
         take: 10,
         select: {
           role: true,
