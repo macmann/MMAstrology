@@ -4,6 +4,8 @@ import { getAdsEnabled } from "@/lib/ad-settings";
 import { LocalizationProvider } from "@/lib/localization";
 import "./globals.css";
 
+const adsensePublisherId = "ca-pub-7653377097847850";
+
 export const metadata: Metadata = {
   applicationName: "NatKhat AI",
   title: {
@@ -20,6 +22,8 @@ export const metadata: Metadata = {
   formatDetection: {
     telephone: false,
   },
+  // Keep ownership verification available when the admin turns ad serving off.
+  other: { "google-adsense-account": adsensePublisherId },
   icons: {
     icon: [{ url: "/icons/app-icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icons/app-icon.svg", type: "image/svg+xml" }],
@@ -43,7 +47,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {isAdsEnabled ? (
           <script
             async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7653377097847850"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsensePublisherId}`}
             crossOrigin="anonymous"
           />
         ) : null}
