@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "NatKhatai",
+    "slug": "natkhatai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "space.natkhatai.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#100B1D"
+      },
+      "allowBackup": false,
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "plugins": [
+      "expo-secure-store",
+      ["expo-splash-screen", {
+        "image": "./assets/splash.png",
+        "imageWidth": 140,
+        "backgroundColor": "#100B1D"
+      }]
+    ]
+  }
+}

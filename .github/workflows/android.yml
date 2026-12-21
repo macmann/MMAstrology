@@ -1,0 +1,60 @@
+name: NatKhatai Android APK
+
+on:
+  push:
+    branches: [mobile/android]
+    paths:
+      - mobile/**
+      - .github/workflows/android.yml
+  workflow_dispatch:
+    inputs:
+      api_origin:
+        description: Optional HTTPS staging origin
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android SDK packages
+        env:
+          ACCEPT_ANDROID_LICENSES: '1'
+        run: ./scripts/setup-android.sh
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Build and verify signed APK
+        env:
+          EXPO_PUBLIC_API_ORIGIN: ${{ inputs.api_origin }}
+          ANDROID_BUILD_ID: gh-${{ github.run_number }}-${{ github.run_attempt }}-${{ github.sha }}
+        run: npm run build:android
+      - name: Name APK artifact
+        id: artifact
+        run: |
+          apk=(dist/*.apk)
+          test "${#apk[@]}" -eq 1
+          name="$(basename "${apk[0]}" .apk)"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: mobile/dist/*.apk
+          if-no-files-found: error
